@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Music Player</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-layer" id="bgLayer"></div>
+    <div class="overlay"></div>
+
+    <div class="container">
+        <!-- SOAT -->
+        <div class="header">
+            <div class="clock">
+                <h1 id="clock">14:29</h1>
+                <p id="date">Friday, May 8</p>
+            </div>
+            <div class="user">
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span>dark_matter</span>
+                    <span>Shoxjahon</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PLAYER -->
+        <div class="player">
+            <div class="player-content">
+                <div class="music-info">
+                    <h2 class="main-title" id="title">Xcho - Ты и Я</h2>
+                    <p class="album">Album: <span id="album">none</span></p>
+                    
+                    <div class="art-container">
+                        <div class="vinyl" id="vinyl"></div>
+                        <img src="" alt="Cover" class="cover" id="cover">
+                    </div>
+                </div>
+
+                <div class="lyrics">
+                    <div class="lyrics-content" id="lyrics">
+                        Qo'shiq matni bu yerda ko'rinadi...
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div class="progress-wrapper">
+                <span class="time" id="currentTime">0:00</span>
+                <input type="range" id="progressBar" value="0" min="0" max="100">
+                <span class="time" id="totalTime">0:00</span>
+            </div>
+
+            <!-- TUGMALAR -->
+            <div class="controls">
+                <button class="btn" id="prevBtn">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button class="btn play-btn" id="playBtn">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+                <button class="btn" id="nextBtn">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- PLAYLIST -->
+        <div class="playlist-section">
+            <h3 class="playlist-title">
+                My Songs <i class="fa-solid fa-music"></i> <i class="fa-solid fa-heart" style="color: red;"></i>
+            </h3>
+            <div class="songs-grid" id="playlist"></div>
+        </div>
+
+        <footer>
+            <p>&copy; ShoxMusic 2026</p>
+        </footer>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="audio"></audio>
+
+    <script src="mashq.js"></script>
+</body>
+</html>

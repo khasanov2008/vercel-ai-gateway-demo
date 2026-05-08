@@ -1,0 +1,388 @@
+/* =========================================
+   ASOSIY STIL VA SOZLAMALAR
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #0a0a0a;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* =========================================
+   ORQA FON
+   ========================================= */
+.bg-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+    filter: blur(10px);
+    transition: background-image 0.5s ease;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: -1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   YUQORI QISM - SOAT VA USER
+   ========================================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.clock h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.clock p {
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    background: #6c5ce7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-info span:first-child {
+    display: block;
+    font-weight: 600;
+    color: #a29bfe;
+}
+
+.user-info span:last-child {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* =========================================
+   PLAYER QISMI (Tuzatilgan)
+   ========================================= */
+.player {
+    margin-bottom: 40px;
+}
+
+/* Musiqa va matn o'rtasidagi joylashuv */
+.player-content {
+    display: flex;
+    gap: 20px; /* Oraliq kamaytirildi */
+    margin-bottom: 15px; /* Pastga tushish kamaytirildi */
+    align-items: flex-start;
+}
+
+/* --- CHAP TOMON: MUZIK INFO VA RASM --- */
+.music-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.main-title {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.album {
+    opacity: 0.7;
+    margin-bottom: 20px;
+}
+
+/* Rasm va Vinyl */
+.art-container {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin-bottom: 0; /* Bo'sh joy yo'qotildi */
+}
+
+.vinyl {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    height: 280px;
+    background: repeating-radial-gradient(#111, #111 2px, #222 3px, #222 4px);
+    border-radius: 50%;
+    animation: spin 4s linear infinite;
+    animation-play-state: paused;
+    z-index: 1;
+}
+
+.vinyl.playing {
+    animation-play-state: running;
+}
+
+.cover {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 2;
+}
+
+@keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* --- O'NG TOMON: QO'SHIQ MATNI (KATTALASHTIRILDI) --- */
+.lyrics {
+    flex: 1.2; /* Bir oz kengroq */
+    min-width: 350px;
+    background: rgba(0, 0, 0, 0.7); /* To'qroq fon */
+    backdrop-filter: blur(15px);
+    border-radius: 20px; /* Yumaloqroq */
+    padding: 25px; /* Ichdan kengroq */
+    max-height: 350px; /* Balandligi oshirildi */
+    overflow-y: auto;
+    border: 1px solid rgba(108, 92, 231, 0.3); /* Binafsha chiziq */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Matn stili */
+.lyrics-content {
+    white-space: pre-line;
+    line-height: 2; /* Qatorlar orasi keng */
+    color: #f0f0f0; /* Oqroq */
+    font-size: 1.05rem; /* Harf kattaligi oshirildi */
+    font-weight: 400;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Scrollbar Dizayni (Binafsha gradient) */
+.lyrics::-webkit-scrollbar {
+    width: 10px;
+}
+
+.lyrics::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.lyrics::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #6c5ce7, #a29bfe);
+    border-radius: 10px;
+    border: 2px solid rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   PROGRESS BAR VA TUGMALAR
+   ========================================= */
+.progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px; /* Matnga yaqinroq */
+}
+
+.time {
+    font-size: 0.85rem;
+    color: #aaa;
+    min-width: 45px;
+    font-family: monospace;
+}
+
+#progressBar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 5px;
+    outline: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+#progressBar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* Boshqaruv Tugmalari */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    align-items: center;
+}
+
+.btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.play-btn {
+    width: 65px;
+    height: 65px;
+    background: #6c5ce7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 0 20px rgba(108, 92, 231, 0.4);
+}
+
+.play-btn:hover {
+    background: #5649c0;
+    transform: scale(1.05);
+}
+
+/* =========================================
+   PLAYLIST (Qo'shiqlar ro'yxati)
+   ========================================= */
+.playlist-section {
+    margin-top: 40px;
+}
+
+.playlist-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.song-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 2px solid transparent;
+}
+
+.song-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+}
+
+.song-card.active {
+    border-color: #6c5ce7;
+    background: rgba(108, 92, 231, 0.2);
+}
+
+.card-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.card-title {
+    font-weight: 600;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-artist {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 8px;
+}
+
+.card-duration {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    color: #888;
+}
+
+/* =========================================
+   RESPONSIVE (Mobil versiya)
+   ========================================= */
+@media (max-width: 768px) {
+    .player-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .lyrics {
+        width: 100%;
+        max-height: 250px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .clock h1 {
+        font-size: 2rem;
+    }
+}
